@@ -1,4 +1,4 @@
-import { MongoClient } from 'mongodb';
+import { connectToDatabase } from "../../../lib/db";
 
 async function handler(req, res) {
   if (req.method === "POST") {
@@ -22,18 +22,7 @@ async function handler(req, res) {
       message,
     };
 
-    let client;
-    console.log("process.env.MONGO_CLIENT", process.env.MONGO_CLIENT)
-    const connectionString = process.env.MONGO_CLIENT;
-
-    try {
-      client = await MongoClient.connect(connectionString);
-    } catch (error) {
-      console.log(error);
-      res.status(500).json({ message: 'Could not connect to database.' });
-      return;
-    }
-
+    const client = await connectToDatabase();
     const db = client.db();
 
     try {

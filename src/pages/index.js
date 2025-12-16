@@ -1,15 +1,10 @@
-import FeaturedPost from "@/components/home/featured-posts";
-import { Fragment } from "react";
+import LandingPage from "@/components/home/home-page";
 import { getFeaturedPosts } from "../../lib/posts-util";
-import Hero from "../components/home/hero";
 
 export default function HomePage(props) {
 
   return (
-    <Fragment>
-      <Hero />
-      <FeaturedPost posts={props.posts} />
-    </Fragment>
+    <LandingPage posts={props.posts} />
   )
 }
 
